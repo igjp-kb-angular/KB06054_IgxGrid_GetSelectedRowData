@@ -1,0 +1,21 @@
+<div class="my-div-wrapper">
+  <igx-grid #grid1 [data]="data1" height="300px" width="100%"
+    [primaryKey]="'ID'"
+    [rowSelection]="'multiple'">
+    <igx-column [field]="'ID'" [header]="'ID'"></igx-column>
+    <igx-column [field]="'FamilyName'" [header]="'FamilyName'"></igx-column>
+    <igx-column [field]="'GivenName'" [header]="'GivenName'"></igx-column>
+    <igx-column [field]="'Prefecture'" [header]="'Prefecture'"></igx-column>
+    <igx-column [field]="'City'" [header]="'City'"></igx-column>
+  </igx-grid>
+</div>
+
+<div class="my-div-wrapper">
+  <button (click)="getSelectedRowData()">選択行のデータを取得する</button>
+</div>
+
+<div class="my-div-wrapper">
+  <div *ngFor="let item of selectedRowData">
+    ID: {{ item.ID }}, FamilyName: {{ item.FamilyName }}, GivenName: {{ item.GivenName }}, Prefecture: {{ item.Prefecture }}, City: {{ item.City }}
+  </div>
+</div>
